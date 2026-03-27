@@ -1,0 +1,56 @@
+﻿auth:
+  username: ${TQ_USERNAME}
+  password: ${TQ_PASSWORD}
+
+instrument:
+  symbol: SHFE.rb2601
+  bar_seconds: 300
+  data_length: 800
+  contract_multiplier: 10
+  price_tick: 1
+  exchange_timezone: Asia/Shanghai
+
+strategy:
+  ema_period: 13
+  price_tick_tolerance: 5
+  stop_loss_ticks: 3
+  position_size: 1
+  bbp_flip_buffer: 0.0
+  enable_reversal_signals: true
+  flatten_times:
+    - "14:55"
+    - "22:55"
+    - "23:25"
+
+risk:
+  initial_capital: 500000
+  commission_per_lot: 5
+  slippage_ticks: 1
+  max_daily_loss: -0.03
+
+backtest:
+  data_path: artifacts/rb_5m.csv
+  start_date: "2025-01-01"
+  end_date: "2025-12-31"
+  train_days: 60
+  test_days: 20
+  step_days: 20
+  objective: sharpe
+  param_grid:
+    ema_period: [8, 13, 21]
+    price_tick_tolerance: [3, 5, 8]
+    stop_loss_ticks: [2, 3, 5]
+    bbp_flip_buffer: [0.0]
+    enable_reversal_signals: [true, false]
+
+ai:
+  enabled: true
+  min_samples: 20
+  exploration_ratio: 0.15
+  history_path: artifacts/wfa_history.csv
+  model_path: artifacts/ai_optimizer.pkl
+  top_k_candidates: 12
+
+output:
+  base_dir: artifacts
+  log_dir: artifacts/logs

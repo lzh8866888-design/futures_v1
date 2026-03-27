@@ -1,0 +1,14 @@
+﻿[Unit]
+Description=Futures intraday strategy service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=__PROJECT_DIR__
+EnvironmentFile=__PROJECT_DIR__/.env
+ExecStart=__PROJECT_DIR__/.venv/bin/python __PROJECT_DIR__/scripts/run_live.py --config __PROJECT_DIR__/config/strategy.yaml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

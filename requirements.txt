@@ -1,0 +1,5 @@
+﻿numpy>=1.26
+pandas>=2.2
+PyYAML>=6.0
+tqsdk>=3.7
+scikit-learn>=1.5
